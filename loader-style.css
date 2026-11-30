@@ -1,0 +1,38 @@
+.loader {
+    --color-1: #DDFAFF;
+    --color-2: rgba(110, 142, 255, 0.13);
+    --size: 2px;
+
+    display: block;
+    width: calc(16 * var(--size));
+    height: calc(16 * var(--size));
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: var(--color-1);
+    box-shadow:
+            calc(32 * var(--size)) 0 var(--color-1),
+            calc(-32 * var(--size)) 0 var(--color-1);
+    position: relative;
+    animation: flash 0.5s ease-out infinite alternate;
+}
+
+@keyframes flash {
+    0% {
+        background-color: var(--color-2);
+        box-shadow:
+                calc(32 * var(--size)) 0 var(--color-2),
+                calc(-32 * var(--size)) 0 var(--color-1);
+    }
+    50% {
+        background-color: var(--color-1);
+        box-shadow:
+                calc(32 * var(--size)) 0 var(--color-2),
+                calc(-32 * var(--size)) 0 var(--color-2);
+    }
+    100% {
+        background-color: var(--color-2);
+        box-shadow:
+                calc(32 * var(--size)) 0 var(--color-1),
+                calc(-32 * var(--size)) 0 var(--color-2);
+    }
+}
